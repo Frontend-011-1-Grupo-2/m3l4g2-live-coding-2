@@ -1,0 +1,152 @@
+/* CSS Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+.hero {
+  height: 50vh; /* Viewport Height - Altura de la pantalla visible */
+  width: 100%;
+  background-color: #f0f0f0;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* justify-content -> eje principal */
+  align-items: center; /* align-items -> eje secundario */
+  position: relative; /* Para contener elementos hijos con position: absolute */
+}
+
+.hero__title {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.hero__subtitle {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.hero__button {
+  padding: 0.5rem 1rem;
+  background-color: rgb(25, 94, 255);
+  width: 100%;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.hero__button:hover {
+  background-color: rgb(0, 17, 255);
+}
+
+.circle {
+  display: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.circle--primary {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  background-color: rgb(25, 94, 255);
+}
+
+.circle--secondary {
+  position: absolute;
+  background-color: salmon;
+  bottom: -20px;
+  right: 30%;
+}
+
+.circle--tertiary {
+  position: absolute;
+  background-color: cornflowerblue;
+  bottom: -40px;
+  right: -10px;
+  z-index: 1;
+}
+
+.rectangle {
+  display: none;
+  width: 100px;
+  height: 50px;
+}
+
+.rectangle--primary {
+  position: absolute;
+  bottom: -30px;
+  left: 90px;
+  rotate: 15deg;
+  background-color: rgb(25, 94, 255);
+  z-index: 1;
+}
+
+.rectangle--secondary {
+  position: absolute;
+  bottom: -20px;
+  left: 160px;
+  rotate: -10deg;
+  background-color: salmon;
+  z-index: 0;
+}
+
+.rectangle--tertiary {
+  position: absolute;
+  bottom: -30px;
+  right: 40px;
+  rotate: 30deg;
+  background-color: darkgreen;
+  z-index: 0;
+}
+
+/* Media Queries */
+
+/* Mobile */
+@media (min-width: 576px) {
+  .hero__button {
+    max-width: 120px;
+  }
+
+  .circle--primary,
+  .circle--secondary {
+    display: block;
+  }
+
+  .rectangle--primary,
+  .rectangle--secondary {
+    display: block;
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .hero {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .hero__title {
+    margin-bottom: 0;
+  }
+  .hero__subtitle {
+    margin-bottom: 0;
+  }
+}
+
+/* Desktop */
+@media (min-width: 992px) {
+  .circle--tertiary {
+    display: block;
+  }
+  .rectangle--tertiary {
+    display: block;
+  }
+}
